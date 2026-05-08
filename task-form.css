@@ -1,0 +1,214 @@
+/* ================================================================
+   SmartTask – Task Form Page Styles (Add / Edit)
+   ================================================================ */
+
+.task-form-page {
+  min-height: 100vh;
+  background: var(--navy-900);
+  padding: 40px 20px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.task-form-wrap {
+  width: 100%;
+  max-width: 640px;
+}
+
+.task-form-header {
+  margin-bottom: 32px;
+}
+
+.task-form-header .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gray-400);
+  font-size: 14px;
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: color 0.2s;
+}
+
+.task-form-header .back-link:hover { color: var(--green-400); }
+
+.task-form-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-form-header h1 .icon {
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(135deg, var(--green-400), var(--green-600));
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 6px 20px var(--green-glow);
+}
+
+.task-form-card {
+  background: rgba(15, 22, 41, 0.8);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-xl);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+
+.task-form-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--green-400), var(--blue-accent));
+}
+
+.task-form-body {
+  padding: 36px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-row .form-group {
+  margin-bottom: 0;
+}
+
+/* Character counter */
+.char-counter {
+  text-align: right;
+  font-size: 11px;
+  color: var(--gray-400);
+  margin-top: 4px;
+}
+
+/* Priority visual */
+.priority-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.priority-option {
+  position: relative;
+}
+
+.priority-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.priority-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+
+.priority-label .prio-icon { font-size: 22px; }
+
+.priority-option input[value="Low"]:checked ~ .priority-label {
+  border-color: var(--green-400);
+  background: rgba(46,204,113,0.1);
+  color: var(--green-400);
+}
+
+.priority-option input[value="Medium"]:checked ~ .priority-label {
+  border-color: var(--amber-400);
+  background: rgba(243,156,18,0.1);
+  color: var(--amber-400);
+}
+
+.priority-option input[value="High"]:checked ~ .priority-label {
+  border-color: var(--red-400);
+  background: rgba(231,76,60,0.1);
+  color: var(--red-400);
+}
+
+.priority-label:hover { border-color: rgba(255,255,255,0.2); }
+
+/* Status selector */
+.status-selector {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.status-option {
+  position: relative;
+}
+
+.status-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.status-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400);
+}
+
+.status-label .status-icon { font-size: 20px; }
+
+.status-option input[value="Pending"]:checked ~ .status-label {
+  border-color: var(--amber-400);
+  background: rgba(243,156,18,0.1);
+  color: var(--amber-400);
+}
+
+.status-option input[value="In Progress"]:checked ~ .status-label {
+  border-color: var(--blue-accent);
+  background: rgba(52,152,219,0.1);
+  color: var(--blue-accent);
+}
+
+.status-option input[value="Completed"]:checked ~ .status-label {
+  border-color: var(--green-400);
+  background: rgba(46,204,113,0.1);
+  color: var(--green-400);
+}
+
+.task-form-footer {
+  padding: 20px 36px 28px;
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--glass-border);
+}
+
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+  .task-form-body { padding: 24px; }
+  .task-form-footer { padding: 16px 24px 24px; }
+}
